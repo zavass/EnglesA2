@@ -1,0 +1,271 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated to strong, vibrant colors inspired by design references */
+  --background: oklch(0.95 0.02 280); /* Vibrant light purple background */
+  --foreground: oklch(0.1 0.02 280);
+  --card: oklch(0.98 0.01 280); /* Bright white cards */
+  --card-foreground: oklch(0.1 0.02 280);
+  --popover: oklch(0.98 0.01 280);
+  --popover-foreground: oklch(0.1 0.02 280);
+  --primary: oklch(0.4 0.25 280); /* Strong purple primary */
+  --primary-foreground: oklch(0.98 0.01 280);
+  --secondary: oklch(0.85 0.08 280); /* Vibrant lavender */
+  --secondary-foreground: oklch(0.2 0.04 280);
+  --muted: oklch(0.9 0.04 280);
+  --muted-foreground: oklch(0.45 0.03 280);
+  --accent: oklch(0.55 0.2 340); /* Strong pink accent */
+  --accent-foreground: oklch(0.98 0.01 280);
+  --destructive: oklch(0.55 0.25 15); /* Vibrant red */
+  --destructive-foreground: oklch(0.98 0.01 280);
+  --border: oklch(0.8 0.06 280);
+  --input: oklch(0.92 0.03 280);
+  --ring: oklch(0.4 0.25 280);
+  --chart-1: oklch(0.4 0.25 280); /* Strong purple */
+  --chart-2: oklch(0.5 0.25 200); /* Vibrant blue */
+  --chart-3: oklch(0.45 0.22 160); /* Strong green */
+  --chart-4: oklch(0.6 0.2 60); /* Bright yellow */
+  --chart-5: oklch(0.55 0.2 340); /* Strong pink */
+  --radius: 1rem;
+  --sidebar: oklch(0.96 0.02 280);
+  --sidebar-foreground: oklch(0.1 0.02 280);
+  --sidebar-primary: oklch(0.4 0.25 280);
+  --sidebar-primary-foreground: oklch(0.98 0.01 280);
+  --sidebar-accent: oklch(0.9 0.04 280);
+  --sidebar-accent-foreground: oklch(0.1 0.02 280);
+  --sidebar-border: oklch(0.8 0.06 280);
+  --sidebar-ring: oklch(0.4 0.25 280);
+
+  /* Updated gradient variables with stronger, more vibrant colors */
+  --gradient-primary: linear-gradient(
+    135deg,
+    oklch(0.95 0.02 280) 0%,
+    oklch(0.92 0.04 300) 50%,
+    oklch(0.94 0.03 320) 100%
+  );
+  --gradient-card: linear-gradient(135deg, oklch(0.98 0.01 280) 0%, oklch(0.96 0.02 300) 100%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.4 0.25 280) 0%, oklch(0.55 0.2 340) 100%);
+  --gradient-hero: linear-gradient(135deg, oklch(0.85 0.08 280) 0%, oklch(0.9 0.06 300) 50%, oklch(0.92 0.04 320) 100%);
+  --gradient-vibrant: linear-gradient(135deg, oklch(0.5 0.25 200) 0%, oklch(0.4 0.25 280) 50%, oklch(0.55 0.2 340) 100%);
+}
+
+.dark {
+  /* Updated dark mode with stronger, more vibrant colors */
+  --background: oklch(0.05 0.02 280);
+  --foreground: oklch(0.95 0.01 280);
+  --card: oklch(0.08 0.02 280);
+  --card-foreground: oklch(0.95 0.01 280);
+  --popover: oklch(0.08 0.02 280);
+  --popover-foreground: oklch(0.95 0.01 280);
+  --primary: oklch(0.6 0.25 280);
+  --primary-foreground: oklch(0.05 0.02 280);
+  --secondary: oklch(0.15 0.04 280);
+  --secondary-foreground: oklch(0.9 0.01 280);
+  --muted: oklch(0.12 0.02 280);
+  --muted-foreground: oklch(0.65 0.01 280);
+  --accent: oklch(0.7 0.2 340);
+  --accent-foreground: oklch(0.05 0.02 280);
+  --destructive: oklch(0.7 0.25 15);
+  --destructive-foreground: oklch(0.95 0.01 280);
+  --border: oklch(0.2 0.04 280);
+  --input: oklch(0.12 0.02 280);
+  --ring: oklch(0.6 0.25 280);
+  --sidebar: oklch(0.08 0.02 280);
+  --sidebar-foreground: oklch(0.95 0.01 280);
+  --sidebar-primary: oklch(0.6 0.25 280);
+  --sidebar-primary-foreground: oklch(0.05 0.02 280);
+  --sidebar-accent: oklch(0.12 0.02 280);
+  --sidebar-accent-foreground: oklch(0.95 0.01 280);
+  --sidebar-border: oklch(0.2 0.04 280);
+  --sidebar-ring: oklch(0.6 0.25 280);
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    /* Updated with stronger gradient background */
+    background: var(--gradient-primary);
+    min-height: 100vh;
+  }
+}
+
+/* Updated design classes with stronger, more vibrant styling */
+.modern-hero {
+  background: var(--gradient-hero);
+  backdrop-filter: blur(20px);
+  border: 2px solid oklch(0.8 0.06 280);
+  box-shadow: 0 12px 40px oklch(0.4 0.25 280 / 0.2);
+}
+
+.elegant-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(15px);
+  border: 2px solid oklch(0.8 0.06 280);
+  box-shadow: 0 12px 40px oklch(0.4 0.25 280 / 0.15);
+}
+
+.sophisticated-text {
+  font-weight: 300;
+  letter-spacing: -0.025em;
+  line-height: 1.3;
+}
+
+.bold-heading {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+.floating-element {
+  transform: translateY(0px);
+  animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.glass-effect {
+  background: oklch(0.98 0.01 280 / 0.9);
+  backdrop-filter: blur(25px);
+  border: 2px solid oklch(0.8 0.06 280 / 0.4);
+  box-shadow: 0 8px 32px oklch(0.4 0.25 280 / 0.1);
+}
+
+.section-divider {
+  height: 2px;
+  background: var(--gradient-vibrant);
+  border-radius: 1px;
+}
+
+/* Updated quiz styles with stronger colors */
+.quiz-background {
+  background: var(--gradient-hero);
+  border-radius: 1.5rem;
+  border: 2px solid oklch(0.8 0.06 280);
+  box-shadow: 0 8px 32px oklch(0.4 0.25 280 / 0.1);
+}
+
+.quiz-card {
+  background: var(--gradient-card);
+  backdrop-filter: blur(15px);
+  border: 2px solid oklch(0.8 0.06 280);
+  box-shadow: 0 6px 24px oklch(0.4 0.25 280 / 0.12);
+}
+
+.quiz-button-correct {
+  background: linear-gradient(135deg, oklch(0.5 0.25 140) 0%, oklch(0.6 0.22 150) 100%);
+  color: white;
+  box-shadow: 0 6px 20px oklch(0.5 0.25 140 / 0.4);
+  border: 2px solid oklch(0.6 0.22 150);
+}
+
+.quiz-button-incorrect {
+  background: linear-gradient(135deg, oklch(0.55 0.25 15) 0%, oklch(0.6 0.22 20) 100%);
+  color: white;
+  box-shadow: 0 6px 20px oklch(0.55 0.25 15 / 0.4);
+  border: 2px solid oklch(0.6 0.22 20);
+}
+
+.quiz-button-default {
+  background: var(--gradient-card);
+  border: 2px solid oklch(0.75 0.08 280);
+  transition: all 0.3s ease;
+}
+
+.quiz-button-default:hover {
+  background: var(--gradient-vibrant);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 32px oklch(0.4 0.25 280 / 0.2);
+  border-color: oklch(0.4 0.25 280);
+}
+
+/* Added 3D-inspired elements */
+.element-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.element-3d:hover {
+  transform: rotateX(5deg) rotateY(5deg) translateZ(10px);
+}
+
+.text-gradient {
+  background: var(--gradient-vibrant);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Added new vibrant accent classes */
+.vibrant-accent {
+  background: var(--gradient-vibrant);
+  color: white;
+  border: 2px solid oklch(0.4 0.25 280);
+  box-shadow: 0 6px 20px oklch(0.4 0.25 280 / 0.3);
+}
+
+.strong-border {
+  border: 2px solid oklch(0.4 0.25 280);
+}
+
+.datetime-display {
+  background: var(--gradient-vibrant);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 600;
+}
